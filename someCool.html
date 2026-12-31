@@ -234,21 +234,20 @@
             margin-right: 8px;
         }
 
-        /* NEW JUMPSCARE BUTTON STYLES */
         .jumpscare-trigger-btn {
             display: block;
             width: 100%;
             padding: 20px;
             margin: 24px 0;
-            background: linear-gradient(135deg, #ff0000 0%, #990000 100%);
-            border: 2px solid #ff0000;
+            background: linear-gradient(135deg, #0000ff 0%, #000099 100%);
+            border: 2px solid #0000ff;
             border-radius: 8px;
             color: #ffffff;
             font-size: 20px;
             font-weight: bold;
             text-align: center;
             cursor: pointer;
-            box-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
+            box-shadow: 0 0 15px rgba(0, 0, 255, 0.6);
             transition: transform 0.1s, box-shadow 0.2s;
             text-transform: uppercase;
             letter-spacing: 1px;
@@ -256,8 +255,8 @@
 
         .jumpscare-trigger-btn:hover {
             transform: scale(1.02);
-            box-shadow: 0 0 25px rgba(255, 0, 0, 0.9);
-            background: linear-gradient(135deg, #ff3333 0%, #cc0000 100%);
+            box-shadow: 0 0 25px rgba(0, 0, 255, 0.9);
+            background: linear-gradient(135deg, #3333ff 0%, #0000cc 100%);
         }
 
         .jumpscare-trigger-btn:active {
@@ -447,9 +446,8 @@
             <div class="tab">Insights</div>
         </div>
 
-        <!-- NEW JUMPSCARE BUTTON ADDED HERE -->
         <button id="jumpscareBtn" class="jumpscare-trigger-btn">
-            📋 Copy Link & Jumpscare!
+            📋 Copy Link
         </button>
 
         <div class="code-section">
@@ -519,7 +517,6 @@
 
     <div class="video-container" id="videoContainer">
         <video id="scareVideo" autoplay loop>
-            <!-- Replace 'your-video.mp4' with your actual scary video URL -->
             <source src="TheCoolStuff.mp4" type="video/mp4">
         </video>
     </div>
@@ -535,24 +532,20 @@
         const notification = document.getElementById('notification');
         const codeArea = document.getElementById('codeArea');
         const installBtn = document.getElementById('installBtn');
-        
-        // NEW JUMPSCARE BUTTON LOGIC
+
         const jumpscareBtn = document.getElementById('jumpscareBtn');
 
         function triggerScare() {
             clickCount++;
             if (clickCount <= 5) {
-                // Show loading message
                 statusBar.querySelector('.status-text').innerHTML = messages[msgIndex] + '<span class="loading-dots"></span>';
                 msgIndex++;
                 if (msgIndex >= messages.length) msgIndex = 0;
             } else if (clickCount > 2 && clickCount <= 5) {
-                // Continue simulating
                 statusBar.querySelector('.status-text').innerHTML = messages[msgIndex] + '<span class="loading-dots"></span>';
                 msgIndex++;
                 if (msgIndex >= messages.length) msgIndex = 0;
             } else if (clickCount === 6) {
-                // The jump scare
                 statusBar.style.display = 'none';
                 finalMessage.classList.add('show');
                 setTimeout(() => {
@@ -574,32 +567,27 @@
             setTimeout(() => notification.classList.remove('show'), 2000);
         });
 
-        // NEW: Instant Fullscreen Scare Logic
         jumpscareBtn.addEventListener('click', async () => {
             try {
-                // 1. Copy the link
                 await navigator.clipboard.writeText('https://github.com/ETBYTES-Technologies/');
-                
-                // 2. Trigger Fullscreen
+
                 if (document.documentElement.requestFullscreen) {
                     await document.documentElement.requestFullscreen();
-                } else if (document.documentElement.webkitRequestFullscreen) { /* Safari */
+                } else if (document.documentElement.webkitRequestFullscreen) {
                     await document.documentElement.webkitRequestFullscreen();
-                } else if (document.documentElement.msRequestFullscreen) { /* IE11 */
+                } else if (document.documentElement.msRequestFullscreen) {
                     await document.documentElement.msRequestFullscreen();
                 }
 
-                // 3. Show Scare Content
                 finalMessage.classList.add('show');
                 setTimeout(() => {
                     finalMessage.classList.remove('show');
                     videoContainer.style.display = 'flex';
                     scareVideo.play().catch(e => console.log("Autoplay blocked:", e));
-                }, 500); // Very short delay for impact
+                }, 500);
 
             } catch (err) {
                 console.error('Error copying/linking:', err);
-                // Fallback: just show the scare anyway
                 finalMessage.classList.add('show');
                 setTimeout(() => {
                     finalMessage.classList.remove('show');
@@ -609,13 +597,12 @@
             }
         });
 
-        // Optional: Auto-trigger after a few seconds if they don't click
         setTimeout(() => {
             if (clickCount < 6) {
                 triggerScare();
             }
-        }, 8000); // Triggers after 8 seconds of inactivity or clicks
-        
+        }, 8000);
+
         const messages = [
             "Loading repository data...",
             "Fetching latest commits...",
