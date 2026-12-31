@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub - elvis/dev-project</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #0d1117;
+            color: #c9d1d9;
+            line-height: 1.6;
+        }
+
+        .header {
+            background-color: #161b22;
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-bottom: 1px solid #3036d;
+        }
+
+        .github-logo {
+            width: 32px;
+            height: 32px;
+            fill: #fff;
+        }
+
+        .header-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 40px auto;
+            padding: 0 32px;
+        }
+
+        .repo-header {
+            margin-bottom: 32px;
+        }
+
+        .repo-name {
+            font-size: 32px;
+            font-weight: 400;
+            color: #58a6ff;
+            margin-bottom: 8px;
+        }
+
+        .repo-name span {
+            color: #c9d1d9;
+        }
+
+        .repo-description {
+            font-size: 16px;
+            color: #8b94e;
+            margin-bottom: 16px;
+        }
+
+        .repo-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 14px;
+            color: #8b94e;
+            margin-bottom: 24px;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #f47b20;
+        }
+
+        .branch-selector {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 12px;
+            background-color: #21262d;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-bottom: 24px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0;
+            border-bottom: 1px solid #30363d;
+            margin-bottom: 24px;
+        }
+
+        .tab {
+            padding: 8px 16px;
+            font-size: 14px;
+            color: #8b94e;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tab.active {
+            color: #f0f6fc;
+            border-bottom-color: #f78166;
+        }
+
+        .tab:hover {
+            color: #f0f6fc;
+        }
+
+        .code-section {
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .code-header {
+            background-color: #161b22;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #30363d;
+        }
+
+        .filename {
+            font-size: 14px;
+            font-weight: 600;
+            color: #c9d1d9;
+        }
+
+        .copy-btn {
+            padding: 4px 12px;
+            background-color: #21262d;
+            border: 1px solid #30363d;
+            border-radius: 4px;
+            color: #8b94e;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .code-block {
+            padding: 16px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            white-space: pre;
+            color: #c9d1d9;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .code-line {
+            display: block;
+            line-height: 1.5;
+        }
+
+        .line-number {
+            color: #6e7681;
+            user-select: none;
+            margin-right: 16px;
+        }
+
+        .keyword { color: #ff7b72; }
+        .string { color: #a5d6ff; }
+        .function { color: #d2a8ff; }
+        .comment { color: #8b94e; }
+        .variable { color: #ffa657; }
+
+        .install-section {
+            margin-top: 32px;
+            padding: 24px;
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+        }
+
+        .install-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #f0f6fc;
+            margin-bottom: 12px;
+        }
+
+        .install-text {
+            font-size: 14px;
+            color: #8b94e;
+            margin-bottom: 16px;
+        }
+
+        .install-command {
+            display: flex;
+            align-items: center;
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            padding: 12px 16px;
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            font-size: 14px;
+            color: #c9d1d9;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .install-command:hover {
+            background-color: #161b22;
+        }
+
+        .cmd-text {
+            flex: 1;
+        }
+
+        .cmd-prompt {
+            color: #58a6ff;
+            margin-right: 8px;
+        }
+
+        /* NEW JUMPSCARE BUTTON STYLES */
+        .jumpscare-trigger-btn {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            margin: 24px 0;
+            background: linear-gradient(135deg, #ff0000 0%, #990000 100%);
+            border: 2px solid #ff0000;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
+            transition: transform 0.1s, box-shadow 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .jumpscare-trigger-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.9);
+            background: linear-gradient(135deg, #ff3333 0%, #cc0000 100%);
+        }
+
+        .jumpscare-trigger-btn:active {
+            transform: scale(0.98);
+        }
+
+        .status-bar {
+            margin-top: 32px;
+            padding: 16px;
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .status-bar:hover {
+            border-color: #58a6ff;
+            background-color: #1c2128;
+        }
+
+        .status-text {
+            font-size: 14px;
+            color: #8b94e;
+        }
+
+        .loading-dots::after {
+            content: '';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+
+        @keyframes dots {
+            0% { content: ''; }
+            25% { content: '.'; }
+            50% { content: '..'; }
+            75% { content: '...'; }
+            100% { content: ''; }
+        }
+
+        .final-message {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .final-message.show {
+            display: flex;
+        }
+
+        .scare-text {
+            font-size: 72px;
+            font-weight: bold;
+            color: #ff0000;
+            text-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000;
+            animation: pulse 0.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        .video-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            background-color: #000;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #238636;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 10001;
+        }
+
+        .notification.show {
+            opacity: 1;
+        }
+
+        .commit-log {
+            margin-top: 24px;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .commit-item {
+            padding: 12px 16px;
+            border-bottom: 1px solid #30363d;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .commit-item:last-child {
+            border-bottom: none;
+        }
+
+        .commit-item:hover {
+            background-color: #161b22;
+        }
+
+        .commit-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #58a6ff;
+        }
+
+        .commit-msg {
+            font-size: 14px;
+            color: #c9d1d9;
+        }
+
+        .commit-time {
+            font-size: 12px;
+            color: #8b94e;
+            margin-left: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <svg class="github-logo" viewBox="0 0 16 16">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.73-.49-2.73-.49-.37-.94-.9-1.19-.9-1.19-.78-.53.06-.52.06-.52.85.06 1.3.88 1.3.88.76 1.31 1.99.93 2.47.72.07-.56.27-.93.49-1.19-1.72-.2-3.54-.86-3.54-3.83 0-.85.29-1.54.76-2.08-.08-.19-.33-.98.07-2.05 0 0 .65-.21 2.13.8.62-.17 1.28-.26 1.94-.26.66 0 1.32.09 1.94.26 1.48-1.01 2.13-.8 2.13-.8.4 1.07.15 1.86.07 2.05.47.54.76 1.23.76 2.08 0 2.97-1.82 3.63-3.55 3.83.28.24.53.72.53 1.46 0 1.05-.01 1.9-.01 2.16.32.08 3.58-1.01 3.58-5.44 0-3 2.18-5.44 5.44-5.44z"/>
+        </svg>
+        <div class="header-title">elvis / dev-project</div>
+    </div>
+
+    <div class="container">
+        <div class="repo-header">
+            <h1 class="repo-name"><span>elvis</span>/dev-project</h1>
+            <p class="repo-description">A spontaneous project with some interesting stuff going on. Click anywhere to explore.</p>
+            <div class="repo-meta">
+                <div class="meta-item">
+                    <div class="dot"></div>
+                    <span>Python</span>
+                </div>
+                <div class="meta-item">⭐ 1.2k</div>
+                <div class="meta-item">🍴 89</div>
+                <div class="meta-item">Watched by 234</div>
+            </div>
+            <div class="branch-selector">
+                <span>⎇ main</span>
+                <span>↕</span>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active">Code</div>
+            <div class="tab">Issues</div>
+            <div class="tab">Pull requests</div>
+            <div class="tab">Actions</div>
+            <div class="tab">Projects</div>
+            <div class="tab">Security</div>
+            <div class="tab">Insights</div>
+        </div>
+
+        <!-- NEW JUMPSCARE BUTTON ADDED HERE -->
+        <button id="jumpscareBtn" class="jumpscare-trigger-btn">
+            📋 Copy Link & Jumpscare!
+        </button>
+
+        <div class="code-section">
+            <div class="code-header">
+                <span class="filename">main.py</span>
+                <button class="copy-btn">Copy code</button>
+            </div>
+            <div class="code-block" id="codeArea">
+<span class="code-line"><span class="line-number">1</span><span class="keyword">import</span> random
+<span class="line-number">2</span><span class="keyword">import</span> time
+<span class="line-number">3</span><span class="keyword">from</span> datetime <span class="keyword">import</span> datetime
+<span class="line-number">4</span>
+<span class="line-number">5</span><span class="variable">secret_data</span> = [<span class="string">"classified"</span>, <span class="string">"top_secret"</span>, <span class="string">"hidden"</span>]
+<span class="line-number">6</span>
+<span class="line-number">7</span><span class="keyword">def</span> <span class="function">initialize</span>():
+<span class="line-number">8</span>    <span class="variable">print</span>(<span class="string">"Initializing system..."</span>)
+<span class="line-number">9</span>    time.<span class="function">sleep</span>(<span class="variable">random</span>.<span class="function">uniform</span>(<span class="variable">2</span>, <span class="variable">5</span>))
+<span class="line-number">10</span>    <span class="keyword">return</span> <span class="variable">True</span>
+<span class="line-number">11</span>
+<span class="line-number">12</span><span class="keyword">if</span> __name__ == <span class="string">"__main__"</span>:
+<span class="line-number">13</span>    <span class="function">initialize</span>()
+<span class="line-number">14</span>    <span class="variable">print</span>(<span class="string">"Ready."</span>)
+</span>
+            </div>
+        </div>
+
+        <div class="commit-log">
+            <div class="commit-item">
+                <div class="commit-dot"></div>
+                <div class="commit-msg">Update README with new instructions</div>
+                <div class="commit-time">2 hours ago</div>
+            </div>
+            <div class="commit-item">
+                <div class="commit-dot" style="background-color: #56d364;"></div>
+                <div class="commit-msg">Add secret functionality</div>
+                <div class="commit-time">5 hours ago</div>
+            </div>
+            <div class="commit-item">
+                <div class="commit-dot" style="background-color: #f78166;"></div>
+                <div class="commit-msg">Fix critical bug in module</div>
+                <div class="commit-time">1 day ago</div>
+            </div>
+            <div class="commit-item">
+                <div class="commit-dot"></div>
+                <div class="commit-msg">Initial commit</div>
+                <div class="commit-time">3 days ago</div>
+            </div>
+        </div>
+
+        <div class="install-section">
+            <h2 class="install-title">Quick Start</h2>
+            <p class="install-text">Clone the repository and run the main script to get started.</p>
+            <div class="install-command" id="installBtn">
+                <span class="cmd-prompt">$</span>
+                <span class="cmd-text">git clone https://github.com/elvis/dev-project.git && cd dev-project && python main.py</span>
+            </div>
+        </div>
+
+        <div class="status-bar" id="statusBar">
+            <div class="status-text">Click anywhere on this page to continue loading...<span class="loading-dots"></span></div>
+        </div>
+    </div>
+
+    <div class="final-message" id="finalMessage">
+        <div class="scare-text">GOT YOU!</div>
+    </div>
+
+    <div class="video-container" id="videoContainer">
+        <video id="scareVideo" autoplay loop>
+            <!-- Replace 'your-video.mp4' with your actual scary video URL -->
+            <source src="TheCoolStuff.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <div class="notification" id="notification">Copied to clipboard!</div>
+
+    <script>
+        let clickCount = 0;
+        const statusBar = document.getElementById('statusBar');
+        const finalMessage = document.getElementById('finalMessage');
+        const videoContainer = document.getElementById('videoContainer');
+        const scareVideo = document.getElementById('scareVideo');
+        const notification = document.getElementById('notification');
+        const codeArea = document.getElementById('codeArea');
+        const installBtn = document.getElementById('installBtn');
+        
+        // NEW JUMPSCARE BUTTON LOGIC
+        const jumpscareBtn = document.getElementById('jumpscareBtn');
+
+        function triggerScare() {
+            clickCount++;
+            if (clickCount <= 5) {
+                // Show loading message
+                statusBar.querySelector('.status-text').innerHTML = messages[msgIndex] + '<span class="loading-dots"></span>';
+                msgIndex++;
+                if (msgIndex >= messages.length) msgIndex = 0;
+            } else if (clickCount > 2 && clickCount <= 5) {
+                // Continue simulating
+                statusBar.querySelector('.status-text').innerHTML = messages[msgIndex] + '<span class="loading-dots"></span>';
+                msgIndex++;
+                if (msgIndex >= messages.length) msgIndex = 0;
+            } else if (clickCount === 6) {
+                // The jump scare
+                statusBar.style.display = 'none';
+                finalMessage.classList.add('show');
+                setTimeout(() => {
+                    finalMessage.classList.remove('show');
+                    videoContainer.style.display = 'flex';
+                    scareVideo.play().catch(e => console.log("Autoplay blocked:", e));
+                }, 1000);
+            }
+        }
+
+        statusBar.addEventListener('click', triggerScare);
+        codeArea.addEventListener('click', (e) => {
+            if (e.target.classList.contains('copy-btn')) return;
+            triggerScare();
+        });
+        installBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText('git clone https://github.com/elvis/dev-project.git && cd dev-project && python main.py');
+            notification.classList.add('show');
+            setTimeout(() => notification.classList.remove('show'), 2000);
+        });
+
+        // NEW: Instant Fullscreen Scare Logic
+        jumpscareBtn.addEventListener('click', async () => {
+            try {
+                // 1. Copy the link
+                await navigator.clipboard.writeText('https://github.com/ETBYTES-Technologies/');
+                
+                // 2. Trigger Fullscreen
+                if (document.documentElement.requestFullscreen) {
+                    await document.documentElement.requestFullscreen();
+                } else if (document.documentElement.webkitRequestFullscreen) { /* Safari */
+                    await document.documentElement.webkitRequestFullscreen();
+                } else if (document.documentElement.msRequestFullscreen) { /* IE11 */
+                    await document.documentElement.msRequestFullscreen();
+                }
+
+                // 3. Show Scare Content
+                finalMessage.classList.add('show');
+                setTimeout(() => {
+                    finalMessage.classList.remove('show');
+                    videoContainer.style.display = 'flex';
+                    scareVideo.play().catch(e => console.log("Autoplay blocked:", e));
+                }, 500); // Very short delay for impact
+
+            } catch (err) {
+                console.error('Error copying/linking:', err);
+                // Fallback: just show the scare anyway
+                finalMessage.classList.add('show');
+                setTimeout(() => {
+                    finalMessage.classList.remove('show');
+                    videoContainer.style.display = 'flex';
+                    scareVideo.play();
+                }, 500);
+            }
+        });
+
+        // Optional: Auto-trigger after a few seconds if they don't click
+        setTimeout(() => {
+            if (clickCount < 6) {
+                triggerScare();
+            }
+        }, 8000); // Triggers after 8 seconds of inactivity or clicks
+        
+        const messages = [
+            "Loading repository data...",
+            "Fetching latest commits...",
+            "Syncing with remote...",
+            "Downloading dependencies...",
+            "Compiling assets...",
+            "Almost ready..."
+        ];
+
+        let msgIndex = 0;
+    </script>
+</body>
+</html>
